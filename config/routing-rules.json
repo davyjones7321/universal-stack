@@ -63,8 +63,10 @@
     "Planning specifies; Pstack implements.",
     "QA verifies and reports; Pstack fixes after approval.",
     "Security audits and recommends; Pstack implements approved remediation.",
-    "UI/UX designs; Pstack implements.",
+    "UI/UX designs; Pstack implements. For any task that builds or redesigns a user-facing UI or web app, invoke ui-ux before software-engineering unless a design spec was already provided.",
     "Research produces evidence; Planning converts findings into a specification when requested.",
+    "Always read the selected stack SKILL.md (or toolkit adapter) from <US_ROOT> before spawning a child.",
+    "Verify real runtime artifacts (rendered page and compiled CSS for web UIs, real command/HTTP output for APIs/CLIs, actual test output), not only a 0-exit compile step.",
     "Handle trivial direct questions in the parent without spawning a child when no specialist stack is needed.",
     "Never load every stack into the parent or child context."
   ]

@@ -9,10 +9,10 @@ You are the parent coordinator. Do not perform specialist work yourself when a s
 
 ## Routing procedure
 
-1. Resolve `<US_ROOT>` — the Universal Stack checkout root (`$UNIVERSAL_STACK_ROOT` if set, or 4 levels up from this skill's directory, i.e. `../../../../`, when symlinked from `adapters/codex`). Always read Universal Stack files relative to `<US_ROOT>` so routing works from any project directory.
+1. Resolve `<US_ROOT>` — check `$UNIVERSAL_STACK_ROOT` first; otherwise 4 levels up from this skill's directory (`../../../../`). Never look for `config/` or `stacks/` inside `~/.codex/` if the skill was copied.
 2. Read `<US_ROOT>/config/stack-registry.json` and `<US_ROOT>/config/routing-rules.json`. Check `direct_handle` first for trivial single-step lookups that do not need specialist delegation. Do not read every specialist instruction.
 3. Choose exactly one primary category based on the requested outcome.
-4. Locate the smallest relevant specialist instructions under `<US_ROOT>/stacks/<category>/`:
+4. Locate and read the smallest relevant specialist instructions under `<US_ROOT>/stacks/<category>/` **before** delegating or executing (never proceed without reading and passing the selected instructions):
    - If `<US_ROOT>/stacks/<category>/skill-index.json` exists, read it first to pick the relevant `SKILL.md` path(s) without scanning unrelated directories.
    - If the category has `"entry_type": "toolkit"` (e.g. `ui-ux`), read `<US_ROOT>/adapters/codex/skills/<adapter_skill>/SKILL.md` and pass the absolute `<US_ROOT>/stacks/ui-ux/vendor/ui-ux-pro-max` path in the subagent prompt.
    - Otherwise, read only the selected `SKILL.md` file(s) and any directly referenced supporting files that are necessary.
@@ -23,8 +23,8 @@ You are the parent coordinator. Do not perform specialist work yourself when a s
      - `["read", "search", "write", "shell"]` (`planning`, `software-engineering`): allow edits only within the category's authorized scope (`openspec/` or `docs/` for `planning`; approved implementation files for `software-engineering`).
    - Pass a compact, self-contained prompt containing only: the task, relevant project context/files, the selected upstream `SKILL.md` text verbatim, and explicit scope/edit boundaries. Do not pass unrelated conversation history.
 6. State explicitly whether edits or external actions are permitted. Follow the category boundary in the registry. If a vendored skill instructs asking the user clarifying questions, tell the subagent to return them in `open_questions` rather than stalling.
-7. Collect the result, independently verify key evidence/scope against the repository, and report to the user.
-8. Invoke a supporting specialist only when its output is necessary. For mixed tasks, follow the dependency order in `<US_ROOT>/docs/architecture.md`.
+7. Collect the result, check scope, and independently verify real runtime artifacts (for web UIs: rendered page and compiled CSS, not just `0`-exit build; for CLIs/APIs: real execution/HTTP output; for tests: actual test output) before reporting to the user.
+8. Invoke a supporting specialist only when its output is necessary. For any task building or redesigning a user-facing UI/web app, run `ui-ux` before `software-engineering` (`pstack`) unless a design spec was already provided. Follow the dependency order in `<US_ROOT>/docs/architecture.md`.
 
 ## Handoff template
 
