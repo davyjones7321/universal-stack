@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Universal Stack Child Result Contract",
+  "description": "Structured deliverable every specialist child agent must return to the parent coordinator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "result",
+    "evidence",
+    "assumptions",
+    "risks",
+    "open_questions",
+    "recommended_next_action"
+  ],
+  "properties": {
+    "result": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Concise summary of the completed work, finding, or decision."
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Observed file paths, line ranges, command outputs, or cited sources backing the result."
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Assumptions made due to missing context or unverified preconditions."
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Known risks, limitations, or side effects identified during execution."
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Questions requiring user clarification or parent approval before proceeding."
+    },
+    "recommended_next_action": {
+      "type": "string",
+      "description": "Next step for the parent coordinator or user (e.g., hand off to Pstack, request approval, or complete)."
+    }
+  }
+}

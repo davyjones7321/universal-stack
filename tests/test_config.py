@@ -61,3 +61,34 @@ def test_harnesses_config_is_valid():
     by_id = {h["id"]: h for h in harnesses}
     assert "pi" in by_id
     assert (ROOT / by_id["pi"]["adapter"]).is_dir()
+
+
+def test_capabilities_and_result_contract_are_declared():
+    registry = _read_json("config/stack-registry.json")
+    contract_path = ROOT / registry["result_contract"]
+    assert contract_path.is_file()
+    schema = json.loads(contract_path.read_text(encoding="utf-8"))
+    assert set(schema["required"]) == {
+        "result",
+        "evidence",
+        "assumptions",
+        "risks",
+        "open_questions",
+        "recommended_next_action",
+    }
+
+    allowed = {"read", "search", "write", "shell", "browser", "external_confirmation_required"}
+    read_only_categories = {"research", "planning", "documentation", "security"}
+    for cat in registry["categories"]:
+        caps = cat.get("capabilities")
+        assert isinstance(caps, list) and len(caps) >= 1, f"{cat['id']} missing capabilities"
+        assert set(caps) <= allowed, f"{cat['id']} has unknown capabilities: {set(caps) - allowed}"
+        if cat["id"] in read_only_categories:
+            assert "write" not in caps, f"{cat['id']} should not have write capability"
+
+
+def test_routing_rules_declare_direct_handle():
+    routing = _read_json("config/routing-rules.json")
+    direct = routing.get("direct_handle")
+    assert isinstance(direct, dict)
+    assert direct.get("when") and direct.get("action")

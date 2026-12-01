@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "result_contract": "config/result-contract.schema.json",
   "policy": {
     "dynamic_discovery": false,
     "automatic_stack_installation_at_runtime": false,
@@ -17,6 +18,7 @@
       "skill_roots": [
         "stacks/software-engineering/vendor/pstack/skills"
       ],
+      "capabilities": ["read", "search", "write", "shell"],
       "boundary": "Owns software implementation, code changes, refactors, and approved fixes."
     },
     {
@@ -27,6 +29,7 @@
       "skill_roots": [
         "stacks/research/vendor/research-methodology"
       ],
+      "capabilities": ["read", "search"],
       "boundary": "Investigates questions, gathers evidence, compares sources, and reports uncertainty; does not implement code."
     },
     {
@@ -37,6 +40,7 @@
       "skill_roots": [
         "stacks/planning/vendor/openspec/skills"
       ],
+      "capabilities": ["read", "search"],
       "boundary": "Explores, proposes, and verifies specifications; does not implement the change."
     },
     {
@@ -48,7 +52,8 @@
       "skill_roots": [
         "stacks/data-analytics/vendor/data-analysis",
         "stacks/data-analytics/vendor/data-analysis-review"
-      ]
+      ],
+      "capabilities": ["read", "search", "shell"]
     },
     {
       "id": "documentation",
@@ -58,6 +63,7 @@
       "skill_roots": [
         "stacks/documentation/vendor/technical-documentation"
       ],
+      "capabilities": ["read", "search"],
       "boundary": "Produces and reviews technical documentation; does not own product implementation."
     },
     {
@@ -70,6 +76,7 @@
       "skill_roots": [
         "stacks/ui-ux/vendor/ui-ux-pro-max"
       ],
+      "capabilities": ["read", "search", "shell"],
       "boundary": "Produces design direction, UX analysis, design systems, and implementation guidance; Pstack implements."
     },
     {
@@ -80,6 +87,7 @@
       "skill_roots": [
         "stacks/qa/vendor/qa-skills/skills"
       ],
+      "capabilities": ["read", "search", "shell"],
       "boundary": "Plans and executes tests, reproduces defects, and reports evidence; does not autonomously modify application code."
     },
     {
@@ -90,6 +98,7 @@
       "skill_roots": [
         "stacks/security/vendor/trail-of-bits"
       ],
+      "capabilities": ["read", "search"],
       "boundary": "Audits and reports security findings; Pstack implements fixes only after approval."
     },
     {
@@ -100,6 +109,7 @@
       "skill_roots": [
         "stacks/devops/vendor/ops-engineering"
       ],
+      "capabilities": ["read", "search", "shell"],
       "boundary": "Designs and operates delivery, cloud, infrastructure, platform, SRE, and observability systems."
     },
     {
@@ -110,6 +120,7 @@
       "skill_roots": [
         "stacks/automation/vendor/browser-skill/skill"
       ],
+      "capabilities": ["read", "search", "shell", "browser", "external_confirmation_required"],
       "boundary": "Performs explicitly requested browser-based tasks using the user's connected browser; never assumes permission for consequential actions."
     }
   ]

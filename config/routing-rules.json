@@ -1,5 +1,9 @@
 {
   "version": 1,
+  "direct_handle": {
+    "when": "The request is a simple factual question, clarification, or trivial single-step lookup that does not benefit from a specialist stack.",
+    "action": "Answer directly in the parent without spawning a child subagent."
+  },
   "rules": [
     {
       "category": "software-engineering",
@@ -61,6 +65,7 @@
     "Security audits and recommends; Pstack implements approved remediation.",
     "UI/UX designs; Pstack implements.",
     "Research produces evidence; Planning converts findings into a specification when requested.",
+    "Handle trivial direct questions in the parent without spawning a child when no specialist stack is needed.",
     "Never load every stack into the parent or child context."
   ]
 }
