@@ -57,6 +57,14 @@ Invoke `/universal-stack:universal-stack-router <task>`. See [Claude Code adapte
 
 After bootstrapping (`python scripts/install_stacks.py`), symlink `adapters/antigravity` into `~/.gemini/config/plugins/universal-stack` (or copy it and set `UNIVERSAL_STACK_ROOT`). See [Antigravity adapter](adapters/antigravity/README.md).
 
+## Codex
+
+After bootstrapping (`python scripts/install_stacks.py`), link `adapters/codex/skills/*` into `~/.codex/skills/` (or copy them and set `UNIVERSAL_STACK_ROOT`). See [Codex adapter](adapters/codex/README.md).
+
+## Preflight check
+
+Run `python scripts/doctor.py` (or `--json`) to verify installed stacks, `skill-index.json` manifests, and optional CLI runtimes (`pi`, `claude`, `codex`, `openspec`, `bsk`, `uv`, `gh`).
+
 ## Design
 
 - The parent classifies the requested outcome and chooses one primary category.
@@ -65,4 +73,8 @@ After bootstrapping (`python scripts/install_stacks.py`), symlink `adapters/anti
 - Supporting stacks run only when needed; dependent work is sequenced.
 - Pstack implements; planning specifies; QA verifies; security audits; UI/UX designs.
 
-See [AGENTS.md](AGENTS.md), [Architecture](docs/architecture.md), [Stack catalog](docs/stack-catalog.md), [Licensing](docs/licensing.md), [Pi adapter](adapters/pi/README.md), [Claude Code adapter](adapters/claude-code/README.md), and [Antigravity adapter](adapters/antigravity/README.md).
+See [AGENTS.md](AGENTS.md), [Architecture](docs/architecture.md), [Stack catalog](docs/stack-catalog.md), [Licensing](docs/licensing.md), [Pi adapter](adapters/pi/README.md), [Claude Code adapter](adapters/claude-code/README.md), [Antigravity adapter](adapters/antigravity/README.md), and [Codex adapter](adapters/codex/README.md).
+
+## Note on Pstack memory
+
+By design, Universal Stack runs `pstack` in a **fresh subagent context** per task rather than loading cross-session memory automatically. This keeps focused implementation tasks fast and free of context bloat, at the trade-off of not automatically carrying `pstack`'s `recall` / `reflect` learnings across sessions. For long-running projects, keep durable repo conventions in that project's own `AGENTS.md` or `CLAUDE.md`, and invoke `recall` or `reflect` explicitly when you want cross-session mining (writing any learned skill edits to your project-local skills rather than `stacks/*/vendor/`).

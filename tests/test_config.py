@@ -59,9 +59,16 @@ def test_routing_rules_cover_all_categories():
 def test_harnesses_config_is_valid():
     harnesses = _read_json("config/harnesses.json")["harnesses"]
     by_id = {h["id"]: h for h in harnesses}
-    for harness_id in ("pi", "claude-code", "antigravity"):
+    for harness_id in ("pi", "claude-code", "antigravity", "codex"):
         assert harness_id in by_id
         assert (ROOT / by_id[harness_id]["adapter"]).is_dir()
+
+
+def test_codex_adapter_structure():
+    base = ROOT / "adapters" / "codex"
+    assert (base / "skills" / "universal-stack-router" / "SKILL.md").is_file()
+    assert (base / "skills" / "ui-ux-pro-max" / "SKILL.md").is_file()
+    assert (base / "README.md").is_file()
 
 
 def test_antigravity_adapter_structure():
@@ -106,7 +113,7 @@ def test_capabilities_and_result_contract_are_declared():
     }
 
     allowed = {"read", "search", "write", "shell", "browser", "external_confirmation_required"}
-    read_only_categories = {"research", "planning", "documentation", "security"}
+    read_only_categories = {"research", "documentation", "security"}
     for cat in registry["categories"]:
         caps = cat.get("capabilities")
         assert isinstance(caps, list) and len(caps) >= 1, f"{cat['id']} missing capabilities"

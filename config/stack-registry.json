@@ -40,8 +40,8 @@
       "skill_roots": [
         "stacks/planning/vendor/openspec/skills"
       ],
-      "capabilities": ["read", "search"],
-      "boundary": "Explores, proposes, and verifies specifications; does not implement the change."
+      "capabilities": ["read", "search", "write", "shell"],
+      "boundary": "Explores, proposes, and verifies specifications (may write spec/plan artifacts under openspec/ or docs/); does not implement application code."
     },
     {
       "id": "data-analytics",

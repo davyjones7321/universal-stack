@@ -17,9 +17,9 @@ You are the parent coordinator. Do not perform specialist work yourself when a s
    - If the category has `"entry_type": "toolkit"` (e.g. `ui-ux`), read `<US_ROOT>/adapters/claude-code/skills/<adapter_skill>/SKILL.md` and pass the absolute `<US_ROOT>/stacks/ui-ux/vendor/ui-ux-pro-max` path in the subagent prompt.
    - Otherwise, read only the selected `SKILL.md` file(s) and any directly referenced supporting files that are necessary.
 5. Delegate to a fresh-context Claude Code subagent matching the category's `capabilities` in `<US_ROOT>/config/stack-registry.json`:
-   - `["read", "search"]` (`research`, `planning`, `documentation`, `security`) → `specialist-readonly`
+   - `["read", "search"]` (`research`, `documentation`, `security`) → `specialist-readonly`
    - `["read", "search", "shell"]` (`data-analytics`, `ui-ux`, `qa`, `devops`, `automation`) → `specialist-runner`
-   - `["read", "search", "write", "shell"]` (`software-engineering`) → `specialist-implementer`
+   - `["read", "search", "write", "shell"]` (`planning`, `software-engineering`) → `specialist-implementer` (constrain `planning` strictly to spec/plan artifacts under `openspec/` or `docs/`, never application code)
    Pass a compact, self-contained prompt containing only: the task, relevant project context/files, the selected upstream `SKILL.md` text verbatim, and explicit scope/edit boundaries. Do not pass unrelated conversation history.
 6. State explicitly whether edits or external actions are permitted. Follow the category boundary in the registry. If a vendored skill instructs asking the user clarifying questions, tell the subagent to return them in `open_questions` rather than stalling.
 7. Collect the subagent's result, independently verify key evidence/scope against the codebase, and report to the user.

@@ -12,9 +12,10 @@
     },
     {
       "id": "codex",
-      "status": "planned",
-      "adapter": null,
-      "notes": "Future adapter; preserve the same registry and routing contract."
+      "status": "available",
+      "adapter": "adapters/codex",
+      "package_install": "ln -s <path-to-universal-stack>/adapters/codex/skills/* ~/.codex/skills/",
+      "notes": "Skills adapter for ~/.codex/skills/ preserving the same registry and capability-scoped routing contract."
     },
     {
       "id": "claude-code",
