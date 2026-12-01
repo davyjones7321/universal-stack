@@ -18,9 +18,10 @@
     },
     {
       "id": "claude-code",
-      "status": "planned",
-      "adapter": null,
-      "notes": "Future adapter; generate a thin CLAUDE.md/agent wrapper without duplicating stack instructions."
+      "status": "available",
+      "adapter": "adapters/claude-code",
+      "package_install": "claude --plugin-dir <path-to-universal-stack>/adapters/claude-code",
+      "notes": "Plugin adapter with capability-scoped subagents (specialist-readonly, specialist-runner, specialist-implementer) and universal-stack-router skill."
     },
     {
       "id": "cursor",

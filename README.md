@@ -43,6 +43,16 @@ pi install "$PWD"
 
 Once bootstrapped and installed, you can start Pi from **any** target project directory and invoke `/skill:universal-stack-router`. The router resolves `config/` and `stacks/` from the Universal Stack checkout root. The Pi adapter uses `pi-subagent-workflows` to create fresh child contexts. The separate install command is intentional: Pi does not install or modify dependencies for a local-path package. Review third-party Pi packages before installation; extensions execute with your user permissions.
 
+## Claude Code
+
+After bootstrapping (`python scripts/install_stacks.py`), load the Claude Code plugin from any target project directory:
+
+```bash
+claude --plugin-dir /path/to/universal-stack/adapters/claude-code
+```
+
+Invoke `/universal-stack:universal-stack-router <task>`. See [Claude Code adapter](adapters/claude-code/README.md) for user-level installation options.
+
 ## Design
 
 - The parent classifies the requested outcome and chooses one primary category.
@@ -51,4 +61,4 @@ Once bootstrapped and installed, you can start Pi from **any** target project di
 - Supporting stacks run only when needed; dependent work is sequenced.
 - Pstack implements; planning specifies; QA verifies; security audits; UI/UX designs.
 
-See [AGENTS.md](AGENTS.md), [Architecture](docs/architecture.md), [Stack catalog](docs/stack-catalog.md), [Licensing](docs/licensing.md), and [Pi adapter](adapters/pi/README.md).
+See [AGENTS.md](AGENTS.md), [Architecture](docs/architecture.md), [Stack catalog](docs/stack-catalog.md), [Licensing](docs/licensing.md), [Pi adapter](adapters/pi/README.md), and [Claude Code adapter](adapters/claude-code/README.md).

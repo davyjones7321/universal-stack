@@ -59,8 +59,28 @@ def test_routing_rules_cover_all_categories():
 def test_harnesses_config_is_valid():
     harnesses = _read_json("config/harnesses.json")["harnesses"]
     by_id = {h["id"]: h for h in harnesses}
-    assert "pi" in by_id
-    assert (ROOT / by_id["pi"]["adapter"]).is_dir()
+    for harness_id in ("pi", "claude-code"):
+        assert harness_id in by_id
+        assert (ROOT / by_id[harness_id]["adapter"]).is_dir()
+
+
+def test_claude_code_adapter_structure():
+    base = ROOT / "adapters" / "claude-code"
+    plugin = json.loads((base / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    assert plugin["name"] == "universal-stack"
+    assert (base / "skills" / "universal-stack-router" / "SKILL.md").is_file()
+    assert (base / "skills" / "ui-ux-pro-max" / "SKILL.md").is_file()
+
+    expected_tools = {
+        "specialist-readonly.md": {"Read", "Grep", "Glob"},
+        "specialist-runner.md": {"Read", "Grep", "Glob", "Bash"},
+        "specialist-implementer.md": {"Read", "Edit", "Write", "Bash", "Grep", "Glob"},
+    }
+    for filename, tools in expected_tools.items():
+        text = (base / "agents" / filename).read_text(encoding="utf-8")
+        tools_line = next(line for line in text.splitlines() if line.startswith("tools:"))
+        parsed = {t.strip() for t in tools_line.split(":", 1)[1].split(",")}
+        assert parsed == tools, f"{filename} tools mismatch: {parsed}"
 
 
 def test_capabilities_and_result_contract_are_declared():
