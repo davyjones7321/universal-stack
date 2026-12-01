@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "category": "software-engineering",
+      "when": "The requested outcome is a code change, implementation, refactor, bug fix, or integration.",
+      "primary": true
+    },
+    {
+      "category": "research",
+      "when": "The requested outcome is to investigate, gather evidence, compare options, or answer a question requiring sourced research.",
+      "primary": true
+    },
+    {
+      "category": "planning",
+      "when": "The requested outcome is a proposal, requirements breakdown, architecture decision, or specification.",
+      "primary": true
+    },
+    {
+      "category": "data-analytics",
+      "when": "The requested outcome is to inspect, clean, transform, analyze, or interpret datasets.",
+      "primary": true
+    },
+    {
+      "category": "documentation",
+      "when": "The requested outcome is a technical document, README, runbook, API guide, or documentation review.",
+      "primary": true
+    },
+    {
+      "category": "ui-ux",
+      "when": "The requested outcome is UX research, visual design, interaction design, accessibility design guidance, or design system work.",
+      "primary": true
+    },
+    {
+      "category": "qa",
+      "when": "The requested outcome is test planning, test execution, bug reproduction, coverage assessment, or release quality verification.",
+      "primary": true
+    },
+    {
+      "category": "security",
+      "when": "The requested outcome is a security audit, threat assessment, vulnerability analysis, or security posture review.",
+      "primary": true
+    },
+    {
+      "category": "devops",
+      "when": "The requested outcome is infrastructure, cloud, CI/CD, deployment, SRE, observability, or platform operations.",
+      "primary": true
+    },
+    {
+      "category": "automation",
+      "when": "The requested outcome requires browser interaction or a browser-based workflow.",
+      "primary": true
+    }
+  ],
+  "boundaries": [
+    "Choose exactly one primary category based on the outcome, not keywords.",
+    "Invoke a supporting category only when the task has a concrete dependency on that specialist output.",
+    "For mixed tasks, order specialists by dependency; parallelize only independent work.",
+    "Planning specifies; Pstack implements.",
+    "QA verifies and reports; Pstack fixes after approval.",
+    "Security audits and recommends; Pstack implements approved remediation.",
+    "UI/UX designs; Pstack implements.",
+    "Research produces evidence; Planning converts findings into a specification when requested.",
+    "Never load every stack into the parent or child context."
+  ]
+}

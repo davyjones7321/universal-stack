@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "policy": {
+    "dynamic_discovery": false,
+    "automatic_stack_installation_at_runtime": false,
+    "one_primary_category": true,
+    "fresh_subagent_context": true,
+    "load_all_stacks_into_parent_context": false,
+    "supporting_stacks_only_when_needed": true
+  },
+  "categories": [
+    {
+      "id": "software-engineering",
+      "name": "Software Engineering",
+      "stack": "pstack",
+      "role": "implementation",
+      "skills_root": "stacks/software-engineering/vendor/pstack/skills",
+      "boundary": "Owns software implementation, code changes, refactors, and approved fixes."
+    },
+    {
+      "id": "research",
+      "name": "Research & Investigation",
+      "stack": "research-methodology",
+      "role": "research",
+      "skills_root": "stacks/research/vendor/research-methodology",
+      "boundary": "Investigates questions, gathers evidence, compares sources, and reports uncertainty; does not implement code."
+    },
+    {
+      "id": "planning",
+      "name": "Planning & Specification",
+      "stack": "openspec",
+      "role": "planning",
+      "skills_root": "stacks/planning/vendor/openspec/skills",
+      "boundary": "Explores, proposes, and verifies specifications; does not implement the change."
+    },
+    {
+      "id": "data-analytics",
+      "name": "Data & Analytics",
+      "stack": "data-analysis-skills",
+      "role": "analysis",
+      "boundary": "Performs traceable, reproducible data analysis and independent review.",
+      "skill_roots": [
+        "stacks/data-analytics/vendor/data-analysis",
+        "stacks/data-analytics/vendor/data-analysis-review"
+      ]
+    },
+    {
+      "id": "documentation",
+      "name": "Writing & Documentation",
+      "stack": "technical-documentation",
+      "role": "documentation",
+      "skills_root": "stacks/documentation/vendor/technical-documentation",
+      "boundary": "Produces and reviews technical documentation; does not own product implementation."
+    },
+    {
+      "id": "ui-ux",
+      "name": "UI/UX & Design",
+      "stack": "ui-ux-pro-max",
+      "role": "design",
+      "skills_root": "adapters/pi/skills/ui-ux-pro-max",
+      "boundary": "Produces design direction, UX analysis, design systems, and implementation guidance; Pstack implements."
+    },
+    {
+      "id": "qa",
+      "name": "Testing & Quality Assurance",
+      "stack": "qa-skills",
+      "role": "verification",
+      "skills_root": "stacks/qa/vendor/qa-skills/skills",
+      "boundary": "Plans and executes tests, reproduces defects, and reports evidence; does not autonomously modify application code."
+    },
+    {
+      "id": "security",
+      "name": "Security & Auditing",
+      "stack": "trail-of-bits-skills",
+      "role": "security-review",
+      "skills_root": "stacks/security/vendor/trail-of-bits",
+      "boundary": "Audits and reports security findings; Pstack implements fixes only after approval."
+    },
+    {
+      "id": "devops",
+      "name": "DevOps & Infrastructure",
+      "stack": "ops-engineering-skills",
+      "role": "operations-engineering",
+      "skills_root": "stacks/devops/vendor/ops-engineering",
+      "boundary": "Designs and operates delivery, cloud, infrastructure, platform, SRE, and observability systems."
+    },
+    {
+      "id": "automation",
+      "name": "Automation & Operations",
+      "stack": "browserskill",
+      "role": "browser-automation",
+      "skills_root": "stacks/automation/vendor/browser-skill/skill",
+      "boundary": "Performs explicitly requested browser-based tasks using the user's connected browser; never assumes permission for consequential actions."
+    }
+  ]
+}

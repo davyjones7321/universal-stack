@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "repositories": [
+    {
+      "id": "pstack",
+      "url": "https://github.com/michael-denyer/pstack-claude.git",
+      "commit": "70d15013bccb17560b00f4b05f7ed136ae463a3d",
+      "license_path": "LICENSE",
+      "sparse_paths": [
+        "plugins/pstack"
+      ],
+      "destinations": [
+        {
+          "stack": "software-engineering",
+          "source": "plugins/pstack",
+          "target": "vendor/pstack"
+        }
+      ]
+    },
+    {
+      "id": "openspec",
+      "url": "https://github.com/Fission-AI/OpenSpec.git",
+      "commit": "7b4b1d3b73d2c2c897b8245333b4954d3ed88192",
+      "license_path": "LICENSE",
+      "sparse_paths": [
+        "skills/openspec-propose",
+        "skills/openspec-explore",
+        "skills/openspec-new-change",
+        "skills/openspec-continue-change",
+        "skills/openspec-ff-change",
+        "skills/openspec-verify-change",
+        "skills/openspec-onboard"
+      ],
+      "destinations": [
+        {
+          "stack": "planning",
+          "source": "skills",
+          "target": "vendor/openspec/skills"
+        }
+      ]
+    },
+    {
+      "id": "data-analysis-skills",
+      "url": "https://github.com/ajrcre/data-analysis-skills.git",
+      "commit": "cbc906e4912a980423aecd1e318061eb98f3e0b2",
+      "license_path": "LICENSE",
+      "sparse_paths": [
+        "data-analysis",
+        "data-analysis-review"
+      ],
+      "destinations": [
+        {
+          "stack": "data-analytics",
+          "source": "data-analysis",
+          "target": "vendor/data-analysis"
+        },
+        {
+          "stack": "data-analytics",
+          "source": "data-analysis-review",
+          "target": "vendor/data-analysis-review"
+        }
+      ]
+    },
+    {
+      "id": "magnus-agent-skills",
+      "url": "https://github.com/magnus919/agent-skills.git",
+      "commit": "04d145f2223bd0c5bcc815bc76c5e40e66506669",
+      "license_path": "LICENSE.md",
+      "sparse_paths": [
+        "research-methodology",
+        "technical-documentation"
+      ],
+      "destinations": [
+        {
+          "stack": "research",
+          "source": "research-methodology",
+          "target": "vendor/research-methodology"
+        },
+        {
+          "stack": "documentation",
+          "source": "technical-documentation",
+          "target": "vendor/technical-documentation"
+        }
+      ]
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "commit": "8dcc92c1970fa40d204dcdcce42bda9862371501",
+      "license_path": "LICENSE",
+      "sparse_paths": [
+        "src/ui-ux-pro-max"
+      ],
+      "destinations": [
+        {
+          "stack": "ui-ux",
+          "source": "src/ui-ux-pro-max",
+          "target": "vendor/ui-ux-pro-max"
+        }
+      ]
+    },
+    {
+      "id": "qa-skills",
+      "url": "https://github.com/petrkindlmann/qa-skills.git",
+      "commit": "5087a3461d49da76b1e794d9b0bfbd23f38dc75b",
+      "license_path": "LICENSE",
+      "sparse_paths": [
+        "skills"
+      ],
+      "destinations": [
+        {
+          "stack": "qa",
+          "source": "skills",
+          "target": "vendor/qa-skills/skills"
+        }
+      ]
+    },
+    {
+      "id": "trail-of-bits-skills",
+      "url": "https://github.com/trailofbits/skills.git",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "license_path": "LICENSE",
+      "sparse_paths": [
+        "plugins/agentic-actions-auditor",
+        "plugins/audit-context-building",
+        "plugins/constant-time-analysis",
+        "plugins/cvss-scoring",
+        "plugins/entry-point-analyzer",
+        "plugins/insecure-defaults",
+        "plugins/sharp-edges",
+        "plugins/static-analysis",
+        "plugins/supply-chain-risk-auditor",
+        "plugins/variant-analysis",
+        "plugins/semgrep-rule-creator"
+      ],
+      "destinations": [
+        {
+          "stack": "security",
+          "source": "plugins",
+          "target": "vendor/trail-of-bits"
+        }
+      ]
+    },
+    {
+      "id": "ops-engineering-skills",
+      "url": "https://github.com/selvarajmurugesan90/ops-engineering-skills.git",
+      "commit": "59bee31e760775948bc8a1199efac484df704fc6",
+      "license_path": "LICENSE",
+      "sparse_paths": [
+        "plugins/devops",
+        "plugins/cloud",
+        "plugins/kubernetes-platform",
+        "plugins/cicd-tooling",
+        "plugins/gitops-argo-ecosystem",
+        "plugins/iac-and-automation-tooling",
+        "plugins/site-reliability-engineering",
+        "plugins/observability-and-platform-extras",
+        "plugins/incident-tooling-and-itsm"
+      ],
+      "destinations": [
+        {
+          "stack": "devops",
+          "source": "plugins",
+          "target": "vendor/ops-engineering"
+        }
+      ]
+    },
+    {
+      "id": "browserskill",
+      "url": "https://github.com/Tencent/BrowserSkill.git",
+      "commit": "84e3a245ad27e0482ec2763d623ac6e0fd885f92",
+      "license_path": "LICENSE",
+      "sparse_paths": [
+        "crates/bsk-cli/skill"
+      ],
+      "destinations": [
+        {
+          "stack": "automation",
+          "source": "crates/bsk-cli/skill",
+          "target": "vendor/browser-skill/skill"
+        }
+      ]
+    }
+  ]
+}

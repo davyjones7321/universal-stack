@@ -1,0 +1,54 @@
+# Universal Stack
+
+A curated, harness-adaptable collection of independent specialist agent stacks, coordinated by a small routing layer.
+
+Universal Stack does **not** discover or install new skills dynamically at runtime. You choose the stacks in `config/stack-registry.json`; the explicit bootstrap script fetches only those pinned upstream paths. Each upstream stack remains in its own directory and its instructions are not rewritten.
+
+## Categories
+
+1. Software Engineering — Pstack
+2. Research & Investigation — Research Methodology
+3. Planning & Specification — OpenSpec
+4. Data & Analytics — ajrcre Data Analysis Skills
+5. Writing & Documentation — Technical Documentation
+6. UI/UX & Design — UI/UX Pro Max
+7. Testing & Quality Assurance — QA Skills
+8. Security & Auditing — Trail of Bits Skills
+9. DevOps & Infrastructure — Ops Engineering Skills
+10. Automation & Operations — BrowserSkill
+
+## Bootstrap
+
+Requirements: Git and Python 3.10+.
+
+```bash
+python scripts/install_stacks.py
+```
+
+Install one stack with `python scripts/install_stacks.py --stack research`. Preview with `python scripts/install_stacks.py --dry-run`.
+
+The installer uses sparse checkouts at pinned commit SHAs. It does not install browser extensions, browser daemons, OpenSpec CLI, or other system-level runtimes. Those remain opt-in.
+
+## Pi
+
+Clone and bootstrap the repository first:
+
+```bash
+git clone https://github.com/davyjones7321/universal-stack.git
+cd universal-stack
+python scripts/install_stacks.py
+pi install npm:pi-subagent-workflows@0.2.0
+pi install "$PWD"
+```
+
+Start Pi from the Universal Stack checkout so the router can resolve imported `stacks/` paths. Invoke `/skill:universal-stack-router`. The Pi adapter uses `pi-subagent-workflows` to create fresh child contexts. The separate install command is intentional: Pi does not install or modify dependencies for a local-path package. Review third-party Pi packages before installation; extensions execute with your user permissions.
+
+## Design
+
+- The parent classifies the requested outcome and chooses one primary category.
+- It reads only the selected specialist skill file(s).
+- It dispatches a fresh child with only the task, necessary context, and selected instructions.
+- Supporting stacks run only when needed; dependent work is sequenced.
+- Pstack implements; planning specifies; QA verifies; security audits; UI/UX designs.
+
+See [AGENTS.md](AGENTS.md), [Architecture](docs/architecture.md), [Stack catalog](docs/stack-catalog.md), [Licensing](docs/licensing.md), and [Pi adapter](adapters/pi/README.md).

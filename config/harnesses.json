@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "harnesses": [
+    {
+      "id": "pi",
+      "status": "first-target",
+      "adapter": "adapters/pi",
+      "package_install": "pi install git:github.com/davyjones7321/universal-stack",
+      "orchestration_package": "pi-subagent-workflows",
+      "orchestration_version": "0.2.0",
+      "notes": "Initial adapter. Uses fresh-context subagents with explicit skill allowlists."
+    },
+    {
+      "id": "codex",
+      "status": "planned",
+      "adapter": null,
+      "notes": "Future adapter; preserve the same registry and routing contract."
+    },
+    {
+      "id": "claude-code",
+      "status": "planned",
+      "adapter": null,
+      "notes": "Future adapter; generate a thin CLAUDE.md/agent wrapper without duplicating stack instructions."
+    },
+    {
+      "id": "cursor",
+      "status": "planned",
+      "adapter": null,
+      "notes": "Future adapter; generate a thin rules/agent wrapper without duplicating stack instructions."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "universal-stack",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Curated independent specialist agent stacks with harness-neutral routing.",
+  "license": "MIT",
+  "pi": {
+    "skills": [
+      "./adapters/pi/skills"
+    ]
+  },
+  "dependencies": {
+    "pi-subagent-workflows": "0.2.0"
+  }
+}
