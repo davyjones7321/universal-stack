@@ -57,7 +57,7 @@ Invoke `/universal-stack:universal-stack-router <task>`. See [Claude Code adapte
 
 ## Antigravity
 
-After bootstrapping (`python scripts/install_stacks.py`), symlink `adapters/antigravity` into `~/.gemini/config/plugins/universal-stack` (or copy it and set `UNIVERSAL_STACK_ROOT`). See [Antigravity adapter](adapters/antigravity/README.md).
+After bootstrapping (`python scripts/install_stacks.py`), copy `adapters/antigravity` into `~/.gemini/config/plugins/universal-stack` and set `UNIVERSAL_STACK_ROOT` to your checkout path (on macOS/Linux you can symlink instead). See [Antigravity adapter](adapters/antigravity/README.md).
 
 ## Codex
 
