@@ -19,6 +19,7 @@ You are the parent coordinator. Do not perform the specialist task yourself when
 5. Create a fresh child using `spawn_subagent` from `pi-subagent-workflows`:
    - Set a concise `role` and pass the task, only relevant context, and the selected upstream skill text verbatim in `task`. Do not inherit the full parent conversation.
    - Pass `skills: []` so the child does not load unrelated global Pi skills.
+   - Default `thinking: "medium"` for implementation and general tasks (use `"low"` for mechanical work, and `"high"` only for deep security or architecture judgment) to avoid reasoning-budget stalls.
    - Pass an explicit minimal `tools` allowlist mapped from the category's `capabilities` in `<US_ROOT>/config/stack-registry.json` (never pass `tools: []` for tasks that must inspect files or run scripts):
      - `read` + `search` -> `["read", "grep", "find", "ls"]`
      - `+ shell` -> add `"bash"`
