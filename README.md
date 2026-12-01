@@ -61,7 +61,7 @@ After bootstrapping (`python scripts/install_stacks.py`), run `python scripts/se
 
 ## Codex
 
-After bootstrapping (`python scripts/install_stacks.py`), run `python scripts/setup_harness.py --harness codex` (or link `adapters/codex/skills/*` into `~/.codex/skills/`). See [Codex adapter](adapters/codex/README.md).
+After bootstrapping (`python scripts/install_stacks.py`), run `python scripts/setup_harness.py --harness codex`. When launching Codex from another project folder, pass `--add-dir <path-to-universal-stack>` so Codex's sandbox can read `config/` and `stacks/`, then invoke `$universal-stack-router`. See [Codex adapter](adapters/codex/README.md).
 
 ## Preflight check
 
