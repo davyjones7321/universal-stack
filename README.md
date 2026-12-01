@@ -75,7 +75,7 @@ Run `python scripts/doctor.py` (or `--json`) to verify installed stacks, `skill-
 - Supporting stacks run only when needed; dependent work is sequenced.
 - Pstack implements; planning specifies; QA verifies; security audits; UI/UX designs.
 
-See [AGENTS.md](AGENTS.md), [Architecture](docs/architecture.md), [Stack catalog](docs/stack-catalog.md), [Licensing](docs/licensing.md), [Pi adapter](adapters/pi/README.md), [Claude Code adapter](adapters/claude-code/README.md), [Antigravity adapter](adapters/antigravity/README.md), and [Codex adapter](adapters/codex/README.md).
+See [AGENTS.md](AGENTS.md), [Contributing](CONTRIBUTING.md), [Architecture](docs/architecture.md), [Stack catalog](docs/stack-catalog.md), [Licensing](docs/licensing.md), [Pi adapter](adapters/pi/README.md), [Claude Code adapter](adapters/claude-code/README.md), [Antigravity adapter](adapters/antigravity/README.md), and [Codex adapter](adapters/codex/README.md).
 
 ## Note on Pstack memory
 
