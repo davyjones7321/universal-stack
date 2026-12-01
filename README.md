@@ -6,16 +6,18 @@ Universal Stack does **not** discover or install new skills dynamically at runti
 
 ## Categories
 
-1. Software Engineering — Pstack
-2. Research & Investigation — Research Methodology
-3. Planning & Specification — OpenSpec
-4. Data & Analytics — ajrcre Data Analysis Skills
-5. Writing & Documentation — Technical Documentation
-6. UI/UX & Design — UI/UX Pro Max
-7. Testing & Quality Assurance — QA Skills
-8. Security & Auditing — Trail of Bits Skills
-9. DevOps & Infrastructure — Ops Engineering Skills
-10. Automation & Operations — BrowserSkill
+> **Note:** I do not own any of the upstream repositories, plugins, or skills listed below. All credit belongs to their respective authors—check their repositories directly for full documentation, licenses, and future reference.
+
+1. Software Engineering — [Pstack](https://github.com/michael-denyer/pstack-claude)
+2. Research & Investigation — [Research Methodology](https://github.com/magnus919/agent-skills)
+3. Planning & Specification — [OpenSpec](https://github.com/Fission-AI/OpenSpec)
+4. Data & Analytics — [ajrcre Data Analysis Skills](https://github.com/ajrcre/data-analysis-skills)
+5. Writing & Documentation — [Technical Documentation](https://github.com/magnus919/agent-skills)
+6. UI/UX & Design — [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
+7. Testing & Quality Assurance — [QA Skills](https://github.com/petrkindlmann/qa-skills)
+8. Security & Auditing — [Trail of Bits Skills](https://github.com/trailofbits/skills)
+9. DevOps & Infrastructure — [Ops Engineering Skills](https://github.com/selvarajmurugesan90/ops-engineering-skills)
+10. Automation & Operations — [BrowserSkill](https://github.com/Tencent/BrowserSkill)
 
 ## Bootstrap
 
