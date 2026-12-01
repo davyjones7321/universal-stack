@@ -14,7 +14,13 @@ python scripts/install_stacks.py
 
 ## Install
 
-### Option 1: Copy into `~/.gemini/config/plugins/universal-stack` + set `UNIVERSAL_STACK_ROOT` (recommended on Windows)
+Run the one-command setup from the `universal-stack` checkout:
+
+```bash
+python scripts/setup_harness.py --harness antigravity
+```
+
+### Manual install (Windows) — Copy into `~/.gemini/config/plugins/universal-stack` + set `UNIVERSAL_STACK_ROOT`
 Antigravity's plugin scanner expects a real directory under `~/.gemini/config/plugins/` (Windows junctions may be skipped in the `/` menu).
 
 **Windows (PowerShell):**

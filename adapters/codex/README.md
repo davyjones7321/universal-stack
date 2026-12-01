@@ -14,7 +14,13 @@ python scripts/install_stacks.py
 
 ## Install
 
-Link or copy both skills from `adapters/codex/skills/` into `~/.codex/skills/` so Codex discovers them in any project directory:
+Run the one-command setup from the `universal-stack` checkout:
+
+```bash
+python scripts/setup_harness.py --harness codex
+```
+
+Or manually link/copy both skills from `adapters/codex/skills/` into `~/.codex/skills/` so Codex discovers them in any project directory:
 
 **macOS / Linux:**
 
