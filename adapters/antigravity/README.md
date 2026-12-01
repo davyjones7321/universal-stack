@@ -20,10 +20,10 @@ Symlinking keeps `<US_ROOT>` resolvable from any workspace without copying vendo
 **Windows (PowerShell):**
 
 ```powershell
-New-Item -ItemType SymbolicLink -Path "$env:USERPROFILE\.gemini\config\plugins\universal-stack" -Target "C:\Users\DavyJ\Desktop\universal-stack\adapters\antigravity"
+New-Item -ItemType SymbolicLink -Path "$env:USERPROFILE\.gemini\config\plugins\universal-stack" -Target "C:\path\to\universal-stack\adapters\antigravity"
 ```
 
-*(If Windows blocks symlink creation without Developer Mode, run PowerShell as Administrator or use Option 2.)*
+*(If Windows blocks symlink creation without Developer Mode, use `-ItemType Junction` instead of `SymbolicLink` or run PowerShell as Administrator.)*
 
 **macOS / Linux:**
 

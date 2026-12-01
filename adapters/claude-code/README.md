@@ -24,7 +24,7 @@ claude --plugin-dir /path/to/universal-stack/adapters/claude-code
 On Windows PowerShell:
 
 ```powershell
-claude --plugin-dir C:\Users\DavyJ\Desktop\universal-stack\adapters\claude-code
+claude --plugin-dir C:\path\to\universal-stack\adapters\claude-code
 ```
 
 Then invoke `/universal-stack:universal-stack-router <task>`.
