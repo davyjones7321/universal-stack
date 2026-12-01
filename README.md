@@ -53,6 +53,10 @@ claude --plugin-dir /path/to/universal-stack/adapters/claude-code
 
 Invoke `/universal-stack:universal-stack-router <task>`. See [Claude Code adapter](adapters/claude-code/README.md) for user-level installation options.
 
+## Antigravity
+
+After bootstrapping (`python scripts/install_stacks.py`), symlink `adapters/antigravity` into `~/.gemini/config/plugins/universal-stack` (or copy it and set `UNIVERSAL_STACK_ROOT`). See [Antigravity adapter](adapters/antigravity/README.md).
+
 ## Design
 
 - The parent classifies the requested outcome and chooses one primary category.
@@ -61,4 +65,4 @@ Invoke `/universal-stack:universal-stack-router <task>`. See [Claude Code adapte
 - Supporting stacks run only when needed; dependent work is sequenced.
 - Pstack implements; planning specifies; QA verifies; security audits; UI/UX designs.
 
-See [AGENTS.md](AGENTS.md), [Architecture](docs/architecture.md), [Stack catalog](docs/stack-catalog.md), [Licensing](docs/licensing.md), [Pi adapter](adapters/pi/README.md), and [Claude Code adapter](adapters/claude-code/README.md).
+See [AGENTS.md](AGENTS.md), [Architecture](docs/architecture.md), [Stack catalog](docs/stack-catalog.md), [Licensing](docs/licensing.md), [Pi adapter](adapters/pi/README.md), [Claude Code adapter](adapters/claude-code/README.md), and [Antigravity adapter](adapters/antigravity/README.md).

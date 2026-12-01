@@ -59,9 +59,17 @@ def test_routing_rules_cover_all_categories():
 def test_harnesses_config_is_valid():
     harnesses = _read_json("config/harnesses.json")["harnesses"]
     by_id = {h["id"]: h for h in harnesses}
-    for harness_id in ("pi", "claude-code"):
+    for harness_id in ("pi", "claude-code", "antigravity"):
         assert harness_id in by_id
         assert (ROOT / by_id[harness_id]["adapter"]).is_dir()
+
+
+def test_antigravity_adapter_structure():
+    base = ROOT / "adapters" / "antigravity"
+    manifest = json.loads((base / "plugin.json").read_text(encoding="utf-8"))
+    assert manifest["name"] == "universal-stack"
+    assert (base / "skills" / "universal-stack-router" / "SKILL.md").is_file()
+    assert (base / "skills" / "ui-ux-pro-max" / "SKILL.md").is_file()
 
 
 def test_claude_code_adapter_structure():

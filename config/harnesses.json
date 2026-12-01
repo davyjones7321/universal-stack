@@ -24,6 +24,13 @@
       "notes": "Plugin adapter with capability-scoped subagents (specialist-readonly, specialist-runner, specialist-implementer) and universal-stack-router skill."
     },
     {
+      "id": "antigravity",
+      "status": "available",
+      "adapter": "adapters/antigravity",
+      "package_install": "ln -s <path-to-universal-stack>/adapters/antigravity ~/.gemini/config/plugins/universal-stack",
+      "notes": "Plugin adapter using define_subagent and invoke_subagent with capability-scoped EnableWriteTools/EnableMCPTools."
+    },
+    {
       "id": "cursor",
       "status": "planned",
       "adapter": null,
