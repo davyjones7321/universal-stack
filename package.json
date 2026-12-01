@@ -1,7 +1,7 @@
 {
   "name": "universal-stack",
   "version": "0.1.0",
-  "private": false,
+  "private": true,
   "description": "Curated independent specialist agent stacks with harness-neutral routing.",
   "license": "MIT",
   "pi": {

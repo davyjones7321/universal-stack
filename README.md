@@ -41,7 +41,7 @@ pi install npm:pi-subagent-workflows@0.2.0
 pi install "$PWD"
 ```
 
-Start Pi from the Universal Stack checkout so the router can resolve imported `stacks/` paths. Invoke `/skill:universal-stack-router`. The Pi adapter uses `pi-subagent-workflows` to create fresh child contexts. The separate install command is intentional: Pi does not install or modify dependencies for a local-path package. Review third-party Pi packages before installation; extensions execute with your user permissions.
+Once bootstrapped and installed, you can start Pi from **any** target project directory and invoke `/skill:universal-stack-router`. The router resolves `config/` and `stacks/` from the Universal Stack checkout root. The Pi adapter uses `pi-subagent-workflows` to create fresh child contexts. The separate install command is intentional: Pi does not install or modify dependencies for a local-path package. Review third-party Pi packages before installation; extensions execute with your user permissions.
 
 ## Design
 

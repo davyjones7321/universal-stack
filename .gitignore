@@ -4,3 +4,4 @@ __pycache__/
 .stack-install-state.json
 stacks/*/vendor/
 stacks/*/licenses/
+stacks/*/skill-index.json

@@ -4,21 +4,25 @@
 Initial adapter contract; not yet runtime-tested in a local Pi installation.
 
 ## Install
-From the Universal Stack checkout:
+Clone and bootstrap Universal Stack once, then register the local checkout and `pi-subagent-workflows` with Pi:
 
 ```bash
-pi install git:github.com/davyjones7321/universal-stack
-```
-
-Install/import the curated vendor sources and the orchestration package:
-
-```bash
+git clone https://github.com/davyjones7321/universal-stack.git
+cd universal-stack
 python scripts/install_stacks.py
 pi install npm:pi-subagent-workflows@0.2.0
+pi install "$PWD"
+```
+
+On Windows PowerShell, use:
+
+```powershell
 pi install (Get-Location).Path
 ```
 
-The Pi package manifest declares only the router and the UI/UX adapter skills under `adapters/pi/skills/`. Vendor skills are not globally registered: the parent reads only the selected upstream skill file and passes that text verbatim to the fresh child.
+Once installed from the bootstrapped checkout, you can start Pi from **any** target project directory and invoke `/skill:universal-stack-router`. The router resolves `config/` and `stacks/` relative to the Universal Stack checkout root.
+
+The Pi package manifest declares only the router and the UI/UX adapter skills under `adapters/pi/skills/`. Vendor skills are not globally registered: the parent reads only the selected upstream skill file (using `skill-index.json` when available) and passes that text verbatim to the fresh child with `skills: []` and an explicit minimal `tools` allowlist.
 
 ## Orchestration dependency
 This adapter is designed for `pi-subagent-workflows` (0BSD, v0.2.0). It exposes `spawn_subagent` with explicit `skills` and `tools` allowlists. Each specialist call must use a fresh child context and pass only the selected stack skill(s). Do not use inherited parent context as a substitute for a scoped task brief.

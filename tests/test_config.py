@@ -4,9 +4,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _read_json(rel_path: str) -> dict:
+    return json.loads((ROOT / rel_path).read_text(encoding="utf-8"))
+
+
 def test_registry_and_lock_are_valid():
-    registry = json.loads((ROOT / "config/stack-registry.json").read_text())
-    lock = json.loads((ROOT / "config/sources.lock.json").read_text())
+    registry = _read_json("config/stack-registry.json")
+    lock = _read_json("config/sources.lock.json")
     assert len(registry["categories"]) == 10
     ids = {item["id"] for item in registry["categories"]}
     assert len(ids) == 10
@@ -15,7 +19,45 @@ def test_registry_and_lock_are_valid():
 
 
 def test_selected_stacks_have_pinned_sources():
-    registry = json.loads((ROOT / "config/stack-registry.json").read_text())
-    lock = json.loads((ROOT / "config/sources.lock.json").read_text())
+    registry = _read_json("config/stack-registry.json")
+    lock = _read_json("config/sources.lock.json")
     sourced = {dest["stack"] for repo in lock["repositories"] for dest in repo["destinations"]}
     assert {item["id"] for item in registry["categories"]} <= sourced
+
+
+def test_registry_policy_and_skill_roots_are_harness_neutral():
+    registry = _read_json("config/stack-registry.json")
+    policy = registry["policy"]
+    assert policy == {
+        "dynamic_discovery": False,
+        "automatic_stack_installation_at_runtime": False,
+        "one_primary_category": True,
+        "fresh_subagent_context": True,
+        "load_all_stacks_into_parent_context": False,
+        "supporting_stacks_only_when_needed": True,
+    }
+    for cat in registry["categories"]:
+        assert "skills_root" not in cat, f"{cat['id']} should use skill_roots"
+        roots = cat["skill_roots"]
+        assert isinstance(roots, list) and len(roots) >= 1
+        for root in roots:
+            assert root.startswith(f"stacks/{cat['id']}/vendor/"), f"{cat['id']} root {root} leaks outside vendor"
+            assert not root.startswith("adapters/"), f"{cat['id']} root {root} leaks adapter path"
+
+
+def test_routing_rules_cover_all_categories():
+    registry = _read_json("config/stack-registry.json")
+    routing = _read_json("config/routing-rules.json")
+    reg_ids = {item["id"] for item in registry["categories"]}
+    rule_ids = [rule["category"] for rule in routing["rules"]]
+    assert len(rule_ids) == len(reg_ids)
+    assert set(rule_ids) == reg_ids
+    assert all(rule.get("when") for rule in routing["rules"])
+    assert isinstance(routing.get("boundaries"), list) and len(routing["boundaries"]) > 0
+
+
+def test_harnesses_config_is_valid():
+    harnesses = _read_json("config/harnesses.json")["harnesses"]
+    by_id = {h["id"]: h for h in harnesses}
+    assert "pi" in by_id
+    assert (ROOT / by_id["pi"]["adapter"]).is_dir()

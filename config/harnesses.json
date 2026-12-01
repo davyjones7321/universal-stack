@@ -5,10 +5,10 @@
       "id": "pi",
       "status": "first-target",
       "adapter": "adapters/pi",
-      "package_install": "pi install git:github.com/davyjones7321/universal-stack",
+      "package_install": "pi install <path-to-universal-stack-checkout>",
       "orchestration_package": "pi-subagent-workflows",
       "orchestration_version": "0.2.0",
-      "notes": "Initial adapter. Uses fresh-context subagents with explicit skill allowlists."
+      "notes": "Initial adapter. Requires local checkout bootstrapped with scripts/install_stacks.py and fresh-context subagents with explicit tool/skill allowlists."
     },
     {
       "id": "codex",
